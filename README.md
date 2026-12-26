@@ -18,7 +18,7 @@
 
 ## 本地运行
 
-使用 Python 3.12 或 3.13，在项目目录运行：
+使用 Python 3.12、3.13 或 3.14，在项目目录运行：
 
 ```bash
 python -m pip install -r requirements.txt
@@ -29,7 +29,9 @@ python -m streamlit run app.py
 
 1. 将 `app.py`、`requirements.txt`、`README.md` 和整个 `frontend/` 目录上传到同一个 GitHub 仓库。
 2. 在 [Streamlit Community Cloud](https://share.streamlit.io/) 中选择 **Create app**，填入仓库和分支，主文件路径填写 `app.py`。
-3. 在高级设置中选择 Python 3.13，然后点击 **Deploy**。
+3. 在高级设置中选择 Python 3.13 或 3.14，然后点击 **Deploy**。
+
+已部署的应用会在部署分支上的 `requirements.txt` 更新后重新安装依赖。若旧日志在 Python 3.14 环境下卡在构建 `pyarrow==21.0.0`，将本仓库更新后的依赖文件推送到部署分支即可触发重建。
 
 游戏玩法和商店都在浏览器中运行。卧室背景和音效文件随项目部署，无需 API 密钥或外部资源。
 
