@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17141f">
+  <title>今晚别想睡。</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./art.js" defer></script>
+  <script src="./shop.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> <span>MOSQUITO<span class="brand-accent"> PANIC</span></span></div>
+      <div class="top-actions">
+        <button type="button" class="tool-button shop-button" id="shop-open" aria-haspopup="dialog"><span aria-hidden="true">◇</span> 商店</button>
+        <button type="button" class="sound-button" id="sound" aria-pressed="false" aria-label="静音">
+          <span class="sound-icon" aria-hidden="true"><i></i></span><span id="sound-label">音效开</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <p class="kicker"><span aria-hidden="true">✦</span> 深夜拍蚊挑战</p>
+          <h1 id="title">今晚别想睡<span>。</span></h1>
+          <p class="subtitle">睡前来一局，看看 30 秒能拍中多少只。</p>
+        </div>
+        <div class="session" aria-hidden="true"><span>深夜实验室</span><span>02:17<span class="session-colon"> AM</span></span></div>
+      </section>
+
+      <dl class="stats" aria-label="本局数据">
+        <div class="stat"><dt><span aria-hidden="true">◷</span> 剩余时间</dt><dd><span id="time">30</span><small> s</small></dd></div>
+        <div class="stat"><dt><span aria-hidden="true">✦</span> 已拍扁</dt><dd id="score">00</dd></div>
+        <div class="stat stat-wallet"><dt><span aria-hidden="true">◇</span> 可用点数</dt><dd id="wallet">0</dd></div>
+      </dl>
+
+      <section class="game" aria-label="打蚊子游戏">
+        <div class="arena" id="arena" data-state="ready" data-dark="false">
+          <div class="arena-grid" aria-hidden="true"></div>
+          <div class="arena-caption" aria-hidden="true"><i></i> 卧室 <span>/</span> <b id="room-light-status">灯亮</b></div>
+          <canvas id="field" aria-label="拍蚊区域。方向键瞄准，回车键拍打，空格键暂停。" tabindex="-1"></canvas>
+          <div class="intro-flight" id="intro-flight" aria-hidden="true" hidden>
+            <span>深呼吸。</span><span>看准了。</span><span>别眨眼。</span><span>开拍！</span>
+          </div>
+          <div class="target-art" id="art" aria-hidden="true">
+            <div class="radar"><div class="radar-mid"></div><div class="radar-inner"></div><span class="axis axis-x"></span><span class="axis axis-y"></span></div>
+            <canvas id="specimen" width="680" height="520"></canvas>
+            <span class="buzz-tag">嗡——</span>
+            <span class="accent-spark" aria-hidden="true">✧</span>
+          </div>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+
+          <div class="game-panel" id="panel">
+            <p class="panel-kicker"><i></i><span id="panel-kicker">拍蚊指南</span></p>
+            <h2 id="panel-title">睡前拍两下。</h2>
+            <p class="panel-copy" id="panel-copy">点击或轻触飞过的蚊子。每拍中一只赚 1 点。</p>
+            <button type="button" id="primary" class="primary">开始拍蚊子 <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="arena-actions" id="arena-actions" hidden>
+            <button type="button" class="tool-button" id="spray" aria-pressed="false" hidden>杀虫剂 <span id="spray-count"></span></button>
+            <button type="button" class="tool-button" id="pause"><span aria-hidden="true">Ⅱ</span> 暂停</button>
+          </div>
+          <div class="feedback" id="feedback" aria-hidden="true" hidden></div>
+        </div>
+
+        <div class="pressure">
+          <div class="pressure-title"><span aria-hidden="true">ϟ</span> 压力值</div>
+          <meter id="pressure-meter" class="sr-only" min="0" max="10" value="1" aria-label="压力值"></meter>
+          <div class="pressure-bars" id="pressure-bars" aria-hidden="true"><i class="filled"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="pressure-label" id="pressure-label">还挺平静</span>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        <span><span class="mini-target" aria-hidden="true"></span> 点击或轻触蚊子</span>
+        <span class="keyboard-hint"><kbd>空格</kbd> 暂停 / 继续</span>
+        <span class="footer-note">当前道具 <strong id="equipped">手拍</strong></span>
+      </footer>
+      <p id="announcer" class="sr-only" role="status"></p>
+    </main>
+  </div>
+  <dialog id="shop" class="shop-dialog" aria-labelledby="shop-title">
+    <div class="shop-heading">
+      <div><div class="shop-kicker"><span aria-hidden="true">✦</span> 02:17 AM</div><h2 id="shop-title">夜间商店</h2></div>
+      <button type="button" class="shop-close" id="shop-close" aria-label="关闭商店" autofocus>×</button>
+    </div>
+    <p class="shop-wallet">可用点数 <strong id="shop-wallet">0</strong></p>
+    <div class="shop-items">
+      <article class="shop-item">
+        <div class="item-icon swatter-icon" aria-hidden="true"></div>
+        <div><h3>苍蝇拍</h3><p>永久扩大拍击范围，买下即装备。</p></div>
+        <button type="button" class="buy-button" id="buy-swatter">5 点购买</button>
+      </article>
+      <article class="shop-item">
+        <div class="item-icon spray-icon" aria-hidden="true"></div>
+        <div><h3>杀虫剂 <small id="shop-stock">持有 0</small></h3><p>消耗一罐，喷中附近最多 6 只蚊子。</p></div>
+        <button type="button" class="buy-button" id="buy-spray">8 点购买</button>
+      </article>
+    </div>
+    <p id="shop-message" class="shop-message" role="status">每拍中一只，赚 1 点。</p>
+  </dialog>
+</body>
+</html>
